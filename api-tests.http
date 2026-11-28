@@ -1,0 +1,46 @@
+
+### 1. GET ALL STUDENTS
+GET http://127.0.0.1:8000/api/students
+Accept: application/json
+
+###
+
+### 2. CREATE STUDENT
+POST http://127.0.0.1:8000/api/students
+Accept: application/json
+Content-Type: application/json
+
+{
+    "name": "Test Student",
+    "email": "teststudent2026@example.com",
+    "phone": "9800000000",
+    "address": "Kathmandu, Nepal",
+    "date_of_birth": "2004-05-15"
+}
+
+###
+
+### 3. GET SINGLE STUDENT
+GET http://127.0.0.1:8000/api/students/3
+Accept: application/json
+
+###
+
+### 4. UPDATE STUDENT
+PUT http://127.0.0.1:8000/api/students/3
+Accept: application/json
+Content-Type: application/json
+
+{
+    "name": "Updated Test Student",
+    "email": "teststudent2026@example.com",
+    "phone": "9811111111",
+    "address": "Pokhara, Nepal",
+    "date_of_birth": "2004-05-15"
+}
+
+###
+
+### 5. DELETE STUDENT
+DELETE http://127.0.0.1:8000/api/students/3
+Accept: application/json
