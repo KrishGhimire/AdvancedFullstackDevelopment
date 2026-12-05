@@ -1,39 +1,38 @@
 <?php
 
-use App\Models\Student;
-use Illuminate\Http\Request;
+use App\Http\Controllers\AuthController;
+use App\Http\Controllers\CourseController;
+use App\Http\Controllers\StudentController;
 use Illuminate\Support\Facades\Route;
 
+// Public home page
 Route::get('/', function () {
     return view('welcome');
 });
 
-// 1. Show the list of students
-Route::get('/students', function () {
-    $students = Student::all();
+// Guest routes
+Route::middleware('guest')->group(function () {
+    Route::get('/login', [AuthController::class, 'showLogin'])
+        ->name('login');
 
-    return view('student.list', [
-        'students' => $students,
-    ]);
-})->name('students.index');
+    Route::post('/login', [AuthController::class, 'login']);
 
-// 2. Show the empty Create form
-Route::get('/students/create', function () {
-    return view('student.create');
-})->name('students.create');
+    Route::get('/register', [AuthController::class, 'showRegister'])
+        ->name('register');
 
-// 3. Receive the form, validate it, save it
-Route::post('/students', function (Request $request) {
-    $validated = $request->validate([
-        'name' => 'required|string|max:255',
-        'email' => 'required|email|max:255|unique:students,email',
-        'phone' => 'required|string|max:20',
-        'address' => 'nullable|string|max:500',
-        'date_of_birth' => 'nullable|date',
-    ]);
+    Route::post('/register', [AuthController::class, 'register']);
+});
 
-    $student = Student::create($validated);
+// Authenticated routes
+Route::middleware('auth')->group(function () {
 
-    return redirect()->route('students.index')
-        ->with('success', "Student {$student->name} created successfully!");
-})->name('students.store');
+    // Course CRUD
+    Route::resource('courses', CourseController::class);
+
+    // Student CRUD
+    Route::resource('students', StudentController::class);
+
+    // Logout
+    Route::post('/logout', [AuthController::class, 'logout'])
+        ->name('logout');
+});
