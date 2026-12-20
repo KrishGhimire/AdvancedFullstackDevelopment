@@ -26,6 +26,10 @@ Route::middleware('guest')->group(function () {
 // Authenticated routes
 Route::middleware('auth')->group(function () {
 
+    // Course Search (must be before the resource route)
+    Route::get('/courses/search', [CourseController::class, 'search'])
+        ->name('courses.search');
+
     // Course CRUD
     Route::resource('courses', CourseController::class);
 

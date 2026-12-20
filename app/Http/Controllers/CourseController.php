@@ -23,7 +23,38 @@ class CourseController extends Controller
         ]);
     }
 
-    // Display create form
+    // Search courses
+    public function search(Request $request)
+    {
+        $search = $request->input('search', '');
+
+        if ($request->user()->role === 'admin') {
+            $courses = Course::query();
+        } else {
+            $courses = $request->user()->courses();
+        }
+
+        $courses = $courses
+            ->where('name', 'LIKE', "%{$search}%")
+            ->latest()
+            ->get();
+
+        return response()->json(
+            $courses->map(function ($course) {
+                return [
+                    'id' => $course->id,
+                    'name' => $course->name,
+                    'duration' => $course->duration,
+                    'fee' => $course->fee,
+                    'difficulty' => $course->difficulty,
+                    'is_active' => $course->is_active,
+                    'show_url' => route('courses.show', $course),
+                    'edit_url' => route('courses.edit', $course),
+                    'delete_url' => route('courses.destroy', $course),
+                ];
+            })
+        );
+    }    // Display create form
     public function create()
     {
         return view('course.create');

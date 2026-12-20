@@ -230,8 +230,11 @@
         {{ $slot }}
     </main>
 
-    <footer>
+        <footer>
         Laravel Workshop · Student and Course Management System
     </footer>
+
+    @stack('scripts')
+</body>
 </body>
 </html>
